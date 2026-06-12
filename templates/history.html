@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Email Categorization - History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body data-page="history">
+    <canvas id="starfield"></canvas>
+    <div class="bg-grid"></div>
+
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="brand-icon">🛡️</span>
+            <span class="brand-text">Email Categorization</span>
+        </div>
+        <div class="nav-links">
+            <a href="/">Dashboard</a>
+            <a href="/history" class="active">History</a>
+            <a href="/stats">Analytics</a>
+        </div>
+        <div class="nav-right">
+            <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle theme">
+                <span class="theme-icon">🌙</span>
+                <span class="theme-label">Dark</span>
+            </button>
+            <div class="model-status">
+                <span class="status-dot"></span>
+                <span>Model Active</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="glass-card page-header-card">
+            <h1>📊 Analysis History</h1>
+            <p>Showing last {{ predictions|length }} predictions</p>
+            <div class="history-tools">
+                <input id="historySearch" type="text" placeholder="Search by email preview or category..." />
+                <div class="pill-filters">
+                    <button class="pill-btn active" data-filter="all">All</button>
+                    <button class="pill-btn" data-filter="spam">Spam</button>
+                    <button class="pill-btn" data-filter="ham">Ham</button>
+                    <button id="clearHistoryBtn" class="pill-btn clear-history-btn" type="button">Delete History</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="history-list" id="historyList">
+            {% if predictions %}
+                {% for row in predictions %}
+                <article class="glass-card history-item {{ 'spam-item' if row.spam_ham_result == 'Spam' else 'ham-item' }}" data-label="{{ row.spam_ham_result|lower }}" data-search="{{ row.email_text|lower }} {{ row.category|lower }}">
+                    <div class="history-icon">{{ "🚨" if row.spam_ham_result == "Spam" else "✅" }}</div>
+                    <div class="history-main">
+                        <h3>{{ row.email_text[:80] }}{% if row.email_text|length > 80 %}...{% endif %}</h3>
+                        <p>{{ row.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</p>
+                    </div>
+                    <div class="history-meta">
+                        <span class="history-chip {{ 'chip-spam' if row.spam_ham_result == 'Spam' else 'chip-ham' }}">
+                            {{ row.category }}
+                        </span>
+                    </div>
+                    <div class="history-side">
+                        <strong>{{ '%.2f'|format(row.confidence) }}%</strong>
+                        <span>{{ "✓ Feedback" if row.user_feedback else "— No feedback" }}</span>
+                    </div>
+                </article>
+                {% endfor %}
+            {% else %}
+                <div class="glass-card empty-state">
+                    <h3>🌌 No history yet</h3>
+                    <p>Run your first analysis to start building insights.</p>
+                </div>
+            {% endif %}
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>Powered by LSTM Neural Networks &amp; NLP</p>
+        <div>
+            <a href="/">Dashboard</a>
+            <a href="/stats">Analytics</a>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

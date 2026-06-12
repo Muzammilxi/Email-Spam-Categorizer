@@ -1,0 +1,8 @@
+flask
+flask-sqlalchemy
+tensorflow
+scikit-learn
+nltk
+numpy
+pandas
+requests

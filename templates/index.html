@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Email Categorization - Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body data-page="dashboard">
+    <canvas id="starfield"></canvas>
+    <div class="bg-grid"></div>
+
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="brand-icon">🛡️</span>
+            <span class="brand-text">Email Categorization</span>
+        </div>
+        <div class="nav-links">
+            <a href="/" class="active">Dashboard</a>
+            <a href="/history">History</a>
+            <a href="/stats">Analytics</a>
+        </div>
+        <div class="nav-right">
+            <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle theme">
+                <span class="theme-icon">🌙</span>
+                <span class="theme-label">Dark</span>
+            </button>
+            <div class="model-status">
+                <span class="status-dot"></span>
+                <span>Model Active</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container dashboard-main">
+        <section class="hero">
+            <h1>Detect. Classify. Protect.</h1>
+            <p>AI-powered email intelligence using LSTM Neural Networks &amp; NLP</p>
+            <div class="hero-badges">
+                <span class="hero-badge">🎯 99%+ Accuracy</span>
+                <span class="hero-badge">🧩 7 Categories</span>
+                <span class="hero-badge">⚡ Real-time Analysis</span>
+            </div>
+        </section>
+
+        <section class="glass-card analyzer-card">
+            <div class="card-title-row">
+                <h2>📧 Analyze Email Content</h2>
+            </div>
+            <div class="textarea-wrap">
+                <textarea id="emailText" placeholder="Paste your email text here..."></textarea>
+                <div class="char-counter"><span id="charCount">0</span> chars</div>
+            </div>
+            <div class="analyzer-actions">
+                <span class="file-hint">Input source: Manual paste</span>
+                <button id="analyzeBtn" class="primary-btn">
+                    <span class="scan-line"></span>
+                    <span id="analyzeBtnText">Analyze Email</span>
+                    <span id="btnSpinner" class="btn-spinner hidden"></span>
+                </button>
+            </div>
+            <div id="loading" class="loading hidden"></div>
+        </section>
+
+        <section id="resultCard" class="glass-card result-card hidden">
+            <div class="result-header">
+                <span id="resultBadge" class="badge"></span>
+                <span id="categoryChip" class="chip"></span>
+            </div>
+
+            <div class="confidence-layout">
+                <div class="ring-wrap">
+                    <svg class="confidence-ring" viewBox="0 0 120 120">
+                        <circle class="ring-track" cx="60" cy="60" r="52"></circle>
+                        <circle id="confidenceRingBar" class="ring-progress" cx="60" cy="60" r="52"></circle>
+                    </svg>
+                    <div id="ringLabel" class="ring-label">0%</div>
+                </div>
+                <div class="confidence-meta">
+                    <p class="confidence-title">Confidence Score</p>
+                    <p id="confidenceText" class="confidence-text"></p>
+                    <div class="progress-wrap">
+                        <div id="confidenceBar" class="progress-bar"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-grid">
+                <div class="detail-box">
+                    <p>Classification</p>
+                    <strong id="detailClassification">-</strong>
+                </div>
+                <div class="detail-box">
+                    <p>Category</p>
+                    <strong id="detailCategory">-</strong>
+                </div>
+                <div class="detail-box">
+                    <p>Risk Level</p>
+                    <strong id="detailRisk">-</strong>
+                </div>
+            </div>
+
+            <div class="feedback">
+                <h3>Help improve our AI</h3>
+                <div class="feedback-actions">
+                    <button id="feedbackYes" class="outline-btn success-outline">✓ Correct</button>
+                    <button id="feedbackWrongToggle" class="outline-btn danger-outline">✗ Wrong</button>
+                </div>
+                <div id="feedbackPanel" class="feedback-panel hidden">
+                    <select id="correctLabel">
+                        <option value="Ham">Ham</option>
+                        <option value="Spam">Spam</option>
+                    </select>
+                    <select id="correctCategory">
+                        <option>Marketing</option>
+                        <option>Sports</option>
+                        <option>Finance</option>
+                        <option>Invitation</option>
+                        <option>Love</option>
+                        <option>General</option>
+                        <option>Phishing</option>
+                        <option>Lottery</option>
+                        <option>Scam</option>
+                        <option>Malware</option>
+                        <option>Adult</option>
+                        <option>Fake Job</option>
+                        <option>Crypto Scam</option>
+                    </select>
+                    <button id="feedbackNo" class="danger-btn">Submit correction</button>
+                </div>
+                <p id="feedbackMessage" class="feedback-message"></p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>Powered by LSTM Neural Networks &amp; NLP</p>
+        <div>
+            <a href="/history">History</a>
+            <a href="/stats">Analytics</a>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

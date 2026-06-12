@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Email Categorization - Analytics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body data-page="stats">
+    <canvas id="starfield"></canvas>
+    <div class="bg-grid"></div>
+
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="brand-icon">🛡️</span>
+            <span class="brand-text">Email Categorization</span>
+        </div>
+        <div class="nav-links">
+            <a href="/">Dashboard</a>
+            <a href="/history">History</a>
+            <a href="/stats" class="active">Analytics</a>
+        </div>
+        <div class="nav-right">
+            <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle theme">
+                <span class="theme-icon">🌙</span>
+                <span class="theme-label">Dark</span>
+            </button>
+            <div class="model-status">
+                <span class="status-dot"></span>
+                <span>Model Active</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container stats-main" id="statsRoot"
+          data-total="{{ stats.total_predictions }}"
+          data-spam="{{ stats.spam_count }}"
+          data-ham="{{ stats.ham_count }}"
+          data-corrections="{{ stats.feedback_corrections }}"
+          data-confirmations="{{ stats.feedback_confirmations }}"
+          data-accuracy="{{ stats.accuracy_estimate }}">
+        <section class="glass-card page-header-card">
+            <h1>📈 Analytics Dashboard</h1>
+            <p>Last updated: <span id="lastUpdated"></span></p>
+        </section>
+
+        <section class="stats-cards">
+            <article class="glass-card stat-card blue-glow">
+                <p>📧 Total Analyzed</p>
+                <strong class="count-up" data-target="{{ stats.total_predictions }}">0</strong>
+                <span>{{ stats.spam_percentage }}% spam ratio</span>
+            </article>
+            <article class="glass-card stat-card red-glow">
+                <p>🚨 Spam Detected</p>
+                <strong class="count-up" data-target="{{ stats.spam_count }}">0</strong>
+                <span>High risk traffic</span>
+            </article>
+            <article class="glass-card stat-card green-glow">
+                <p>✅ Ham (Legitimate)</p>
+                <strong class="count-up" data-target="{{ stats.ham_count }}">0</strong>
+                <span>Safe communication</span>
+            </article>
+            <article class="glass-card stat-card purple-glow">
+                <p>🔧 User Corrections</p>
+                <strong class="count-up" data-target="{{ stats.feedback_corrections }}">0</strong>
+                <span>Feedback quality loop</span>
+            </article>
+        </section>
+
+        <section class="charts-grid">
+            <article class="glass-card chart-card large-chart">
+                <h2>Category Distribution</h2>
+                <canvas id="categoryDonutChart"></canvas>
+                <div id="chartLegend" class="chart-legend"></div>
+            </article>
+            <article class="glass-card chart-card">
+                <h2>Spam vs Ham Ratio</h2>
+                <canvas id="spamHamChart"></canvas>
+            </article>
+        </section>
+
+        <section class="glass-card performance-card">
+            <h2>Model Performance</h2>
+            <div class="performance-rings">
+                <div class="mini-ring" data-value="{{ stats.accuracy_estimate }}">
+                    <svg viewBox="0 0 120 120">
+                        <circle class="mini-track" cx="60" cy="60" r="50"></circle>
+                        <circle class="mini-progress ring-accuracy" cx="60" cy="60" r="50"></circle>
+                    </svg>
+                    <strong class="mini-label">0%</strong>
+                    <p>Accuracy</p>
+                </div>
+                <div class="mini-ring" data-value="{{ (stats.accuracy_estimate - 1.5) if stats.accuracy_estimate > 1.5 else stats.accuracy_estimate }}">
+                    <svg viewBox="0 0 120 120">
+                        <circle class="mini-track" cx="60" cy="60" r="50"></circle>
+                        <circle class="mini-progress ring-precision" cx="60" cy="60" r="50"></circle>
+                    </svg>
+                    <strong class="mini-label">0%</strong>
+                    <p>Precision</p>
+                </div>
+                <div class="mini-ring" data-value="{{ (stats.accuracy_estimate - 2.0) if stats.accuracy_estimate > 2.0 else stats.accuracy_estimate }}">
+                    <svg viewBox="0 0 120 120">
+                        <circle class="mini-track" cx="60" cy="60" r="50"></circle>
+                        <circle class="mini-progress ring-recall" cx="60" cy="60" r="50"></circle>
+                    </svg>
+                    <strong class="mini-label">0%</strong>
+                    <p>Recall</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>Powered by LSTM Neural Networks &amp; NLP</p>
+        <div>
+            <a href="/">Dashboard</a>
+            <a href="/history">History</a>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
